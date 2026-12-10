@@ -268,3 +268,11 @@ for bad in ("%SENDER-INFO-SINGLELINE%", "Sent to: %EMAIL%", "%UNSUBSCRIBELINK%")
 out = os.path.join(HERE, "3-methuen-avenue-awards-edition.html")
 open(out, "w").write(html)
 print("wrote", out, f"{len(html.encode()) / 1024:.1f} KB", "| LL banner:", "SET" if LL_BANNER else "PLACEHOLDER")
+
+# SEND file: what goes into the ActiveCampaign code editor. The dashed review placeholder
+# must never be sent, so without a supplied banner the Life & Local slot is left out entirely.
+send = html if LL_BANNER else xhtml_pass(HEAD + HERO + INTRO + AWARD + POOL + CLOSE + AGENTS + FOOTER + TAIL)
+assert "Placeholder" not in send and "dashed" not in send
+send_out = os.path.join(HERE, "3-methuen-avenue-awards-edition-SEND.html")
+open(send_out, "w").write(send)
+print("wrote", send_out, f"{len(send.encode()) / 1024:.1f} KB", "| LL banner:", "INCLUDED" if LL_BANNER else "OMITTED (not yet supplied)")
