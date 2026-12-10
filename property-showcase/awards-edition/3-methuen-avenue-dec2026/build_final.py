@@ -117,9 +117,7 @@ PORTRAIT = "https://www.datocms-assets.com/190151/{}?fm=jpg&amp;w=300&amp;h=300&
 
 # ---------------------------------------------------------------- sections
 hero_inner = f'''<div style="{K}color:#FFFFFF;padding:0 0 16px 0;">{nl(ADDR, "#FFFFFF")}</div>
-<h1 class="m-h1" style="margin:0;font-family:{DISP};font-weight:400;font-size:58px;line-height:62px;letter-spacing:-1.2px;color:#FFFFFF;">Step Inside the<br />Home of the Year.</h1>
-<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:24px;"><tr><td width="64" height="1" style="width:64px;height:1px;font-size:0;line-height:0;background-color:#BFBFBF;padding:0;">&#160;</td></tr></table>
-<div style="{K}font-size:12px;color:#FFFFFF;padding:18px 0 0 0;">Open {nl(f"{SAT} 12 {DEC} &#183; {TIME}", "#FFFFFF")}</div>'''
+<h1 class="m-h1" style="margin:0;font-family:{DISP};font-weight:400;font-size:58px;line-height:62px;letter-spacing:-1.2px;color:#FFFFFF;">Step Inside the<br />Home of the Year.</h1>'''
 
 HERO = f'''<tr><td class="m-gut m-cover" bgcolor="#1E1E1E" style="background-color:#1E1E1E;padding:28px 40px 24px 40px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr>
 <td class="m-logo" align="left" valign="middle" width="153" style="width:153px;"><a href="{HOME}" target="_blank" style="display:block;text-decoration:none;"><img class="m-hide" src="{FDE}/logo-white.png" width="153" height="30" alt="Atlas" style="display:block;width:153px;height:30px;border:0;" /><!--[if !mso]><!--><img class="m-show" src="{FDE}/globe-white.png" width="32" height="32" alt="Atlas" style="display:none;width:0;max-height:0;overflow:hidden;border:0;" /><!--<![endif]--></a></td>
