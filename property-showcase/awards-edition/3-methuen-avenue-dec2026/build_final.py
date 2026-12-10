@@ -42,12 +42,12 @@ INTRO_LEAD = "Sculptural curves. Light that moves through every room. Views towa
 INTRO_BODY = "A home best understood in person. Join Priscilla and Michael this Saturday."
 # 2. Life & Local dedicated campaign banner, developed separately: drop in its hosted image URL,
 #    pixel size and alt text. Until then the slot renders a marked placeholder.
-# Life & Local Editorial Promotion Banner, Direction A, v0.2 (edition 01 · 3 Methuen). Reusable brand asset from
+# Life & Local Editorial Promotion Banner, Direction B "The Scene" (Theo's choice for this send, 10 Dec), v0.2 (edition 01 · 3 Methuen). Reusable brand asset from
 # life-local-banner/. Hosted on jsDelivr at a pinned commit (the Netlify host requires sign-in).
 LL_BANNER = {
-    "src": "https://cdn.jsdelivr.net/gh/tadatlas/weekly-campaign-assets@ee02fd948fb0d1f924c3af0c2d04c515f3730a61/life-local/editorial-promotion-banner/01-3-methuen/v0.2/01-3-methuen-a-desktop.png", "w": 1200, "h": 720,
-    "src_m": "https://cdn.jsdelivr.net/gh/tadatlas/weekly-campaign-assets@ee02fd948fb0d1f924c3af0c2d04c515f3730a61/life-local/editorial-promotion-banner/01-3-methuen/v0.2/01-3-methuen-a-mobile.png", "w_m": 1080, "h_m": 1350,
-    "alt": "Life &amp; Local, Lower North Shore. Beyond the architecture. Bold by Design. Made for Mosman Living. Read the feature.",
+    "src": "https://cdn.jsdelivr.net/gh/tadatlas/weekly-campaign-assets@87658632915d5a02522f648e2110af1373f24db4/life-local/editorial-promotion-banner/01-3-methuen/v0.2/01-3-methuen-b-desktop.png", "w": 1200, "h": 720,
+    "src_m": "https://cdn.jsdelivr.net/gh/tadatlas/weekly-campaign-assets@87658632915d5a02522f648e2110af1373f24db4/life-local/editorial-promotion-banner/01-3-methuen/v0.2/01-3-methuen-b-mobile.png", "w_m": 1080, "h_m": 1350,
+    "alt": "Life &amp; Local. Beyond the architecture. Bold by Design. Made for Mosman Living. Read the feature.",
 }
 
 # ---------------------------------------------------------------- hosting
