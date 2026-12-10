@@ -38,7 +38,7 @@ PREVIEW_IF = "%IF $FIRSTNAME != ''%%FIRSTNAME%, discover the 2026 HIA NSW Home o
 
 # ---------------------------------------------------------------- PENDING (from Theo)
 # 1. Introductory copy "as supplied": not yet received. Current approved-comp copy stands in.
-INTRO_LEAD = "Sculptural curves. Considered spaces. A lifestyle shaped by Balmoral."
+INTRO_LEAD = "Sculptural curves. Considered spaces.<br />A lifestyle shaped by Balmoral."
 INTRO_BODY = "Discover what makes the 2026 HIA NSW Home of the Year so exceptional."
 # 2. Life & Local dedicated campaign banner, developed separately: drop in its hosted image URL,
 #    pixel size and alt text. Until then the slot renders a marked placeholder.
@@ -53,7 +53,7 @@ LL_BANNER = {
 # ---------------------------------------------------------------- hosting
 # Image host for the four campaign images in final/img. LOCAL for proofing; set to the hosted folder
 # (ActiveCampaign / Stripo library or the approved Netlify asset deploy) before export.
-IMG_HOST = os.environ.get("IMG_HOST", "https://cdn.jsdelivr.net/gh/tadatlas/weekly-campaign-assets@bee0383246fc5d33abbb26472e823879f0eaf440/property-showcase/awards-edition/3-methuen-avenue-dec2026/img")
+IMG_HOST = os.environ.get("IMG_HOST", "https://cdn.jsdelivr.net/gh/tadatlas/weekly-campaign-assets@398b85a808ce5fe3763df261e4f5155c6ee6c35f/property-showcase/awards-edition/3-methuen-avenue-dec2026/img")
 FDE = "https://6b11ded3bbecb124cceaa0d4--peaceful-beijinho-9de58a.netlify.app/assets/fde-dec26"
 FONT_RD = "https://cdn.jsdelivr.net/gh/tadatlas/atlas-app-fonts@c85c84ca0c57cd41552bb8aab06f961503b0d687/rhymes%20woff"
 FONT_IQ = "https://atlas-iq-webfonts.netlify.app/fonts"
@@ -123,7 +123,7 @@ hero_inner = f'''<div style="{K}color:#FFFFFF;padding:0 0 16px 0;">{nl(ADDR, "#F
 
 HERO = f'''<tr><td class="m-gut m-cover" bgcolor="#1E1E1E" style="background-color:#1E1E1E;padding:28px 40px 24px 40px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr>
 <td class="m-logo" align="left" valign="middle" width="153" style="width:153px;"><a href="{HOME}" target="_blank" style="display:block;text-decoration:none;"><img class="m-hide" src="{FDE}/logo-white.png" width="153" height="30" alt="Atlas" style="display:block;width:153px;height:30px;border:0;" /><!--[if !mso]><!--><img class="m-show" src="{FDE}/globe-white.png" width="32" height="32" alt="Atlas" style="display:none;width:0;max-height:0;overflow:hidden;border:0;" /><!--<![endif]--></a></td>
-<td align="right" valign="middle" style="{K}color:#FFFFFF;">Property Showcase</td></tr></table></td></tr>
+<td align="right" valign="middle" style="{K}color:#FFFFFF;">Mosman Featured Home</td></tr></table></td></tr>
 ''' + bg_block(f"{IMG_HOST}/hero.jpg", 680, 700, L("hero"), hero_inner, "m-hero")
 
 INTRO = f'''<tr><td class="m-gut m-y" align="left" style="padding:64px 40px 72px 40px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
@@ -152,7 +152,11 @@ AWARD = f'''<tr><td bgcolor="#1E1E1E" style="background-color:#1E1E1E;padding:0;
 </table></td></tr></table></td></tr>
 '''
 SPACE = '<tr><td class="m-sp" height="64" style="height:64px;font-size:0;line-height:0;">&#160;</td></tr>'
-LIVING = SPACE + f'''<tr><td class="m-gut" style="padding:0 40px;font-size:0;line-height:0;"><a href="{L("living")}" target="_blank" style="display:block;"><img class="m-img" src="{IMG_HOST}/living.jpg" width="600" height="400" alt="The living room: a four-metre ceiling, high windows to the garden and a fireplace set in marble" style="display:block;width:600px;max-width:100%;height:auto;border:0;" /></a></td></tr>''' + SPACE
+LIVING = SPACE + f'''<tr><td class="m-gut" style="padding:0 40px;font-size:0;line-height:0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr>
+<td width="232" valign="top" style="width:38.667%;padding:0;font-size:0;line-height:0;"><a href="{L("facade")}" target="_blank" style="display:block;"><img src="{IMG_HOST}/facade-portrait.jpg" width="232" height="348" alt="The street facade: a curved white roof over sandstone walls and the entry path to number 3" style="display:block;width:100%;max-width:232px;height:auto;border:0;" /></a></td>
+<td width="16" style="width:2.667%;font-size:0;line-height:0;">&#160;</td>
+<td width="352" valign="top" style="width:58.667%;padding:0;font-size:0;line-height:0;"><a href="{L("living")}" target="_blank" style="display:block;"><img src="{IMG_HOST}/living-crop.jpg" width="352" height="348" alt="The living room: a four-metre ceiling, high windows to the garden and a fireplace set in marble" style="display:block;width:100%;max-width:352px;height:auto;border:0;" /></a></td>
+</tr></table></td></tr>''' + SPACE
 
 if LL_BANNER:
     LLB = (f'''<tr><td class="ll-d" style="padding:0;font-size:0;line-height:0;"><a href="{LL_URL}" target="_blank" style="display:block;text-decoration:none;"><img src="{LL_BANNER["src"]}" width="680" height="{round(680 * LL_BANNER["h"] / LL_BANNER["w"])}" alt="{LL_BANNER["alt"]}" style="display:block;width:680px;max-width:100%;height:auto;border:0;" /></a></td></tr>'''
