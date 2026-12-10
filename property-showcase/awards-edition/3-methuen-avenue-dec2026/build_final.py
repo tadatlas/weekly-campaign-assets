@@ -87,8 +87,8 @@ def ghost(text, href, color, rule):
     return (f'<a class="m-ghost" href="{href}" target="_blank" style="display:inline-block;{K}color:{color};'
             f'text-decoration:none;border-bottom:1px solid {rule};padding-bottom:4px;">{text}</a>')
 
-def button(text, href, w=230):
-    return f'''<table role="presentation" cellpadding="0" cellspacing="0" border="0" class="m-btn"><tr><td align="center" bgcolor="#1E1E1E" style="background-color:#1E1E1E;border-radius:4px;"><!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" href="{href}" style="height:48px;v-text-anchor:middle;width:{w}px;" arcsize="8%" stroke="f" fillcolor="#1E1E1E"><center style="color:#FFFFFF;font-family:helvetica,arial,sans-serif;font-size:11px;letter-spacing:1.68px;">{text.upper()}</center></v:roundrect><![endif]--><!--[if !mso]><!--><a class="m-btna" href="{href}" target="_blank" style="display:inline-block;padding:16px 32px;border-radius:4px;{K}color:#FFFFFF;text-decoration:none;">{text}</a><!--<![endif]--></td></tr></table>'''
+def button(text, href, w=230, bg="#1E1E1E", fg="#FFFFFF"):
+    return f'''<table role="presentation" cellpadding="0" cellspacing="0" border="0" class="m-btn"><tr><td align="center" bgcolor="{bg}" style="background-color:{bg};border-radius:4px;"><!--[if mso]><v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" href="{href}" style="height:48px;v-text-anchor:middle;width:{w}px;" arcsize="8%" stroke="f" fillcolor="{bg}"><center style="color:{fg};font-family:helvetica,arial,sans-serif;font-size:11px;letter-spacing:1.68px;">{text.upper()}</center></v:roundrect><![endif]--><!--[if !mso]><!--><a class="m-btna" href="{href}" target="_blank" style="display:inline-block;padding:16px 32px;border-radius:4px;{K}color:{fg};text-decoration:none;">{text}</a><!--<![endif]--></td></tr></table>'''
 
 def bg_block(img, w, h, href, inner, cls):
     """Full-bleed photo with live text over it. Gradient is baked into the image; VML for Outlook."""
@@ -117,7 +117,7 @@ PORTRAIT = "https://www.datocms-assets.com/190151/{}?fm=jpg&amp;w=300&amp;h=300&
 
 # ---------------------------------------------------------------- sections
 hero_inner = f'''<div style="{K}color:#FFFFFF;padding:0 0 16px 0;">{nl(ADDR, "#FFFFFF")}</div>
-<h1 class="m-h1" style="margin:0;font-family:{DISP};font-weight:400;font-size:58px;line-height:62px;letter-spacing:-1.2px;color:#FFFFFF;">Step inside the<br />Home of the Year.</h1>
+<h1 class="m-h1" style="margin:0;font-family:{DISP};font-weight:400;font-size:58px;line-height:62px;letter-spacing:-1.2px;color:#FFFFFF;">Step Inside the<br />Home of the Year.</h1>
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:24px;"><tr><td width="64" height="1" style="width:64px;height:1px;font-size:0;line-height:0;background-color:#BFBFBF;padding:0;">&#160;</td></tr></table>
 <div style="{K}font-size:12px;color:#FFFFFF;padding:18px 0 0 0;">Open {nl(f"{SAT} 12 {DEC} &#183; {TIME}", "#FFFFFF")}</div>'''
 
@@ -135,7 +135,7 @@ INTRO = f'''<tr><td class="m-gut m-y" align="left" style="padding:64px 40px 72px
 <tr><td class="m-lead" align="left" style="font-family:{TEXT};font-size:19px;line-height:27px;letter-spacing:-0.2px;color:#1E1E1E;padding:0 0 4px 0;">{nl(ADDR, "#1E1E1E")}</td></tr>
 <tr><td class="m-body" align="left" style="font-family:{SANS};font-size:15px;line-height:24px;letter-spacing:0.1px;color:#1E1E1E;padding:0;">5 Bed &#183; 4 Bath &#183; 4 Car</td></tr>
 <tr><td style="padding:32px 0 0 0;"><table role="presentation" class="m-full" cellpadding="0" cellspacing="0" border="0"><tr>
-<td class="m-stack" valign="middle">{button("Plan your visit", L("plan_visit_intro"))}</td>
+<td class="m-stack" valign="middle">{button("Book inspection", L("book_inspection_intro"))}</td>
 <td class="m-gap" width="28" style="width:28px;font-size:0;line-height:0;">&#160;</td>
 <td class="m-stack m-ctalink" valign="middle" style="font-size:0;line-height:0;">{ghost("Explore the property", L("explore_property"), "#1E1E1E", "#A5A5A5")}</td>
 </tr></table></td></tr>
@@ -161,18 +161,18 @@ LIVING = SPACE + f'''<tr><td class="m-gut" style="padding:0 40px;font-size:0;lin
 if LL_BANNER:
     LLB = (f'''<tr><td class="ll-d" style="padding:0;font-size:0;line-height:0;"><a href="{LL_URL}" target="_blank" style="display:block;text-decoration:none;"><img src="{LL_BANNER["src"]}" width="680" height="{round(680 * LL_BANNER["h"] / LL_BANNER["w"])}" alt="{LL_BANNER["alt"]}" style="display:block;width:680px;max-width:100%;height:auto;border:0;" /></a></td></tr>'''
            f'''<!--[if !mso]><!--><tr><td class="ll-m" style="display:none;max-height:0;overflow:hidden;mso-hide:all;padding:0;font-size:0;line-height:0;"><a href="{LL_URL}" target="_blank" style="display:block;text-decoration:none;"><img src="{LL_BANNER["src_m"]}" width="680" height="{round(680 * LL_BANNER["h_m"] / LL_BANNER["w_m"])}" alt="{LL_BANNER["alt"]}" style="display:block;width:100%;height:auto;border:0;" /></a></td></tr><!--<![endif]-->'''
-           + SPACE)
+           )
 else:
     LLB = f'''<tr><td style="padding:8px 0 0 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr><td align="left" bgcolor="#DDD6D0" height="300" style="background-color:#DDD6D0;height:300px;padding:0 40px;border:2px dashed #9A9895;">
 <div style="{K}color:#1E1E1E;padding:0 0 8px 0;">Placeholder &#183; Life &amp; Local campaign banner</div>
 <div style="font-family:{SANS};font-size:14px;line-height:22px;color:#1E1E1E;">The dedicated banner is in development. It links to {LL_URL.split("?")[0]}</div></td></tr></table></td></tr>'''
 
-CLOSE = f'''<tr><td class="m-gut m-y" align="left" bgcolor="#EBE4DF" style="background-color:#EBE4DF;padding:88px 40px 80px 40px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
-<tr><td style="padding:0 0 32px 0;"><img src="{FDE}/globe-stone.png" width="40" height="40" alt="" style="display:block;width:40px;height:40px;border:0;" /></td></tr>
-<tr><td align="left" style="{K}color:#1E1E1E;padding:0 0 16px 0;">{nl(ADDR, "#1E1E1E")}</td></tr>
-<tr><td class="m-h2" align="left" style="font-family:{DISP};font-weight:400;font-size:40px;line-height:46px;letter-spacing:-0.6px;color:#1E1E1E;padding:0 0 20px 0;"><h2 style="margin:0;font:inherit;letter-spacing:inherit;color:#1E1E1E;">See it for yourself.</h2></td></tr>
-<tr><td class="m-lead" align="left" style="font-family:{TEXT};font-size:21px;line-height:28px;letter-spacing:-0.3px;color:#1E1E1E;padding:0 0 32px 0;">{nl(f"{SAT} 12 {DEC}, {TIME}", "#1E1E1E")}</td></tr>
-<tr><td style="padding:0;">{button("Plan your visit", L("plan_visit_close"))}</td></tr>
+CLOSE = f'''<tr><td class="m-gut m-y" align="left" bgcolor="#734137" style="background-color:#734137;padding:88px 40px 80px 40px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
+<tr><td style="padding:0 0 32px 0;"><img src="{FDE}/globe-white.png" width="40" height="40" alt="" style="display:block;width:40px;height:40px;border:0;" /></td></tr>
+<tr><td align="left" style="{K}color:#EBE4DF;padding:0 0 16px 0;">{nl(ADDR, "#EBE4DF")}</td></tr>
+<tr><td class="m-h2" align="left" style="font-family:{DISP};font-weight:400;font-size:40px;line-height:46px;letter-spacing:-0.6px;color:#FFFFFF;padding:0 0 20px 0;"><h2 style="margin:0;font:inherit;letter-spacing:inherit;color:#FFFFFF;">See It for Yourself.</h2></td></tr>
+<tr><td class="m-lead" align="left" style="font-family:{TEXT};font-size:21px;line-height:28px;letter-spacing:-0.3px;color:#FFFFFF;padding:0 0 32px 0;">{nl(f"{SAT} 12 {DEC}, {TIME}", "#FFFFFF")}</td></tr>
+<tr><td style="padding:0;">{button("Book inspection", L("book_inspection_close"), bg="#FFFFFF", fg="#1E1E1E")}</td></tr>
 </table></td></tr>'''
 
 AGENTS = f'''<tr><td class="m-gut m-y" align="left" style="padding:64px 40px 64px 40px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr>
