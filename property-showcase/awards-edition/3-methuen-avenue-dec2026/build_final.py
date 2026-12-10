@@ -38,8 +38,8 @@ PREVIEW_IF = "%IF $FIRSTNAME != ''%%FIRSTNAME%, discover the 2026 HIA NSW Home o
 
 # ---------------------------------------------------------------- PENDING (from Theo)
 # 1. Introductory copy "as supplied": not yet received. Current approved-comp copy stands in.
-INTRO_LEAD = "Sculptural curves. Light that moves through every room. Views towards Balmoral."
-INTRO_BODY = "A home best understood in person. Join Priscilla and Michael this Saturday."
+INTRO_LEAD = "Sculptural curves. Considered spaces. A lifestyle shaped by Balmoral."
+INTRO_BODY = "Discover what makes the 2026 HIA NSW Home of the Year so exceptional."
 # 2. Life & Local dedicated campaign banner, developed separately: drop in its hosted image URL,
 #    pixel size and alt text. Until then the slot renders a marked placeholder.
 # Life & Local Editorial Promotion Banner, Direction B "The Scene" (Theo's choice for this send, 10 Dec), v0.2 (edition 01 · 3 Methuen). Reusable brand asset from
@@ -53,7 +53,7 @@ LL_BANNER = {
 # ---------------------------------------------------------------- hosting
 # Image host for the four campaign images in final/img. LOCAL for proofing; set to the hosted folder
 # (ActiveCampaign / Stripo library or the approved Netlify asset deploy) before export.
-IMG_HOST = os.environ.get("IMG_HOST", "https://cdn.jsdelivr.net/gh/tadatlas/weekly-campaign-assets@8c95d816ab1fb19a1cf6be4a204e60570aa317a8/property-showcase/awards-edition/3-methuen-avenue-dec2026/img")
+IMG_HOST = os.environ.get("IMG_HOST", "https://cdn.jsdelivr.net/gh/tadatlas/weekly-campaign-assets@67c2532c0b210df37699cf5a9e5df4514a7bf1ab/property-showcase/awards-edition/3-methuen-avenue-dec2026/img")
 FDE = "https://6b11ded3bbecb124cceaa0d4--peaceful-beijinho-9de58a.netlify.app/assets/fde-dec26"
 FONT_RD = "https://cdn.jsdelivr.net/gh/tadatlas/atlas-app-fonts@c85c84ca0c57cd41552bb8aab06f961503b0d687/rhymes%20woff"
 FONT_IQ = "https://atlas-iq-webfonts.netlify.app/fonts"
@@ -129,11 +129,11 @@ HERO = f'''<tr><td class="m-gut m-cover" bgcolor="#1E1E1E" style="background-col
 INTRO = f'''<tr><td class="m-gut m-y" align="left" style="padding:64px 40px 72px 40px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
 <tr><td class="m-quote" align="left" style="font-family:{TEXT};font-size:24px;line-height:33px;letter-spacing:-0.4px;color:#1E1E1E;padding:0 0 16px 0;">{INTRO_LEAD}</td></tr>
 <tr><td class="m-body" align="left" style="font-family:{SANS};font-size:15px;line-height:24px;letter-spacing:0.1px;color:#1E1E1E;padding:0 0 40px 0;">{INTRO_BODY.replace("Saturday", nl(SAT, "#1E1E1E"))}</td></tr>
-<tr><td align="left" style="{K}color:#1E1E1E;padding:0 0 14px 0;">Open for inspection</td></tr>
-<tr><td style="padding:0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-bottom:1px solid #DDD6D0;">
-<tr>{fact("Date", nl(f"{SAT} 12 {DEC}", "#1E1E1E"), False)}{fact("Time", nl(TIME, "#1E1E1E"), True)}</tr>
-<tr>{fact("Address", nl(ADDR, "#1E1E1E"), False)}{fact("The home", "5 bed &#183; 4 bath &#183; 4 car", True)}</tr>
-</table></td></tr>
+<tr><td align="left" style="{K}color:#1E1E1E;padding:0 0 16px 0;">Open for inspection</td></tr>
+<tr><td class="m-insp" align="left" style="font-family:{DISP};font-weight:400;font-size:32px;line-height:38px;letter-spacing:-0.5px;color:#1E1E1E;padding:0;">{nl(f"{SAT} 12 {DEC}", "#1E1E1E")}</td></tr>
+<tr><td class="m-insp" align="left" style="font-family:{DISP};font-weight:400;font-size:32px;line-height:38px;letter-spacing:-0.5px;color:#1E1E1E;padding:0 0 18px 0;">{nl(TIME, "#1E1E1E")}</td></tr>
+<tr><td class="m-lead" align="left" style="font-family:{TEXT};font-size:19px;line-height:27px;letter-spacing:-0.2px;color:#1E1E1E;padding:0 0 4px 0;">{nl(ADDR, "#1E1E1E")}</td></tr>
+<tr><td class="m-body" align="left" style="font-family:{SANS};font-size:15px;line-height:24px;letter-spacing:0.1px;color:#1E1E1E;padding:0;">5 Bed &#183; 4 Bath &#183; 4 Car</td></tr>
 <tr><td style="padding:32px 0 0 0;"><table role="presentation" class="m-full" cellpadding="0" cellspacing="0" border="0"><tr>
 <td class="m-stack" valign="middle">{button("Plan your visit", L("plan_visit_intro"))}</td>
 <td class="m-gap" width="28" style="width:28px;font-size:0;line-height:0;">&#160;</td>
@@ -142,28 +142,25 @@ INTRO = f'''<tr><td class="m-gut m-y" align="left" style="padding:64px 40px 72px
 </table></td></tr>'''
 
 AWARD = f'''<tr><td class="m-gut m-y" align="left" bgcolor="#1E1E1E" style="background-color:#1E1E1E;padding:80px 40px 80px 40px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
-<tr><td align="left" style="{K}color:#EBE4DF;padding:0 0 18px 0;">Winner &#183; HIA Awards</td></tr>
-<tr><td class="m-h2" align="left" style="font-family:{DISP};font-weight:400;font-size:40px;line-height:46px;letter-spacing:-0.6px;color:#FFFFFF;padding:0 0 20px 0;"><h2 style="margin:0;font:inherit;letter-spacing:inherit;color:#FFFFFF;">2026 HIA NSW<br />Home of the Year.</h2></td></tr>
+<tr><td align="left" style="{K}color:#EBE4DF;padding:0 0 18px 0;">Winner</td></tr>
+<tr><td class="m-h2" align="left" style="font-family:{DISP};font-weight:400;font-size:40px;line-height:46px;letter-spacing:-0.6px;color:#FFFFFF;padding:0 0 20px 0;"><h2 style="margin:0;font:inherit;letter-spacing:inherit;color:#FFFFFF;"><a href="{HIA}" target="_blank" style="color:#FFFFFF;text-decoration:none;">2026 HIA NSW<br />Home of the Year.</a></h2></td></tr>
 <tr><td class="m-body" align="left" style="font-family:{SANS};font-size:15px;line-height:24px;color:#CFCAC6;padding:0 0 36px 0;">Designed by EMK Architects. Built by Hammercorp.</td></tr>
 <tr><td style="padding:0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-top:1px solid #3A3A3A;border-bottom:1px solid #3A3A3A;"><tr>
-<td align="left" valign="middle" style="font-family:{TEXT};font-size:19px;line-height:26px;letter-spacing:-0.3px;color:#FFFFFF;padding:18px 16px 18px 0;">2027 HIA Australian Home of the Year</td>
-<td align="right" valign="middle" style="{K}color:#A8A39F;padding:18px 0;">Finalist</td></tr></table></td></tr>
+<td align="left" valign="top" style="padding:20px 0;"><div style="{K}color:#A8A39F;padding:0 0 8px 0;">National Finalist</div><a href="{HIA}" target="_blank" style="display:block;font-family:{TEXT};font-size:19px;line-height:26px;letter-spacing:-0.3px;color:#FFFFFF;text-decoration:none;">2027 HIA Australian Home of the Year</a></td></tr></table></td></tr>
 <tr><td style="padding:28px 0 0 0;font-size:0;line-height:0;">{ghost("Discover the recognition", HIA, "#FFFFFF", "#8C8C8C")}</td></tr>
 </table></td></tr>
-<tr><td style="padding:8px 0 0 0;font-size:0;line-height:0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr>
-<td width="336" valign="top" style="width:336px;"><a href="{L("detail_stair")}" target="_blank" style="display:block;"><img class="m-img" src="{IMG_HOST}/stair-detail.jpg" width="336" height="448" alt="The sculptural staircase, its curved balustrade rising over timber treads" style="display:block;width:336px;max-width:100%;height:auto;border:0;" /></a></td>
-<td width="8" style="width:8px;font-size:0;line-height:0;">&#160;</td>
-<td width="336" valign="top" style="width:336px;"><a href="{L("detail_skylight")}" target="_blank" style="display:block;"><img class="m-img" src="{IMG_HOST}/skylight.jpg" width="336" height="448" alt="A circular skylight above a curved, stone-tiled shower" style="display:block;width:336px;max-width:100%;height:auto;border:0;" /></a></td>
-</tr></table></td></tr>'''
+'''
 
 pool_inner = f'''<div style="{K}color:#FFFFFF;padding:0 0 12px 0;">Made for Mosman summers</div>
 <h2 class="m-h2" style="margin:0;font-family:{DISP};font-weight:400;font-size:40px;line-height:46px;letter-spacing:-0.6px;color:#FFFFFF;">Long afternoons,<br />close to home.</h2>'''
-POOL = '<tr><td height="8" style="height:8px;font-size:0;line-height:0;">&#160;</td></tr>' + bg_block(f"{IMG_HOST}/pool.jpg", 680, 450, L("pool"), pool_inner, "m-pool")
+SPACE = '<tr><td class="m-sp" height="64" style="height:64px;font-size:0;line-height:0;">&#160;</td></tr>'
+LIVING = SPACE + f'''<tr><td style="padding:0;font-size:0;line-height:0;"><a href="{L("living")}" target="_blank" style="display:block;"><img class="m-img" src="{IMG_HOST}/living.jpg" width="680" height="453" alt="The living room: a four-metre ceiling, high windows to the garden and a fireplace set in marble" style="display:block;width:680px;max-width:100%;height:auto;border:0;" /></a></td></tr>'''
+POOL = SPACE + bg_block(f"{IMG_HOST}/pool.jpg", 680, 450, L("pool"), pool_inner, "m-pool") + SPACE
 
 if LL_BANNER:
-    LLB = (f'''<tr><td class="ll-d" style="padding:8px 0 0 0;font-size:0;line-height:0;"><a href="{LL_URL}" target="_blank" style="display:block;text-decoration:none;"><img src="{LL_BANNER["src"]}" width="680" height="{round(680 * LL_BANNER["h"] / LL_BANNER["w"])}" alt="{LL_BANNER["alt"]}" style="display:block;width:680px;max-width:100%;height:auto;border:0;" /></a></td></tr>'''
+    LLB = (f'''<tr><td class="ll-d" style="padding:0;font-size:0;line-height:0;"><a href="{LL_URL}" target="_blank" style="display:block;text-decoration:none;"><img src="{LL_BANNER["src"]}" width="680" height="{round(680 * LL_BANNER["h"] / LL_BANNER["w"])}" alt="{LL_BANNER["alt"]}" style="display:block;width:680px;max-width:100%;height:auto;border:0;" /></a></td></tr>'''
            f'''<!--[if !mso]><!--><tr><td class="ll-m" style="display:none;max-height:0;overflow:hidden;mso-hide:all;padding:0;font-size:0;line-height:0;"><a href="{LL_URL}" target="_blank" style="display:block;text-decoration:none;"><img src="{LL_BANNER["src_m"]}" width="680" height="{round(680 * LL_BANNER["h_m"] / LL_BANNER["w_m"])}" alt="{LL_BANNER["alt"]}" style="display:block;width:100%;height:auto;border:0;" /></a></td></tr><!--<![endif]-->'''
-           '<tr><td height="8" style="height:8px;font-size:0;line-height:0;">&#160;</td></tr>')
+           + SPACE)
 else:
     LLB = f'''<tr><td style="padding:8px 0 0 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr><td align="left" bgcolor="#DDD6D0" height="300" style="background-color:#DDD6D0;height:300px;padding:0 40px;border:2px dashed #9A9895;">
 <div style="{K}color:#1E1E1E;padding:0 0 8px 0;">Placeholder &#183; Life &amp; Local campaign banner</div>
@@ -248,7 +245,9 @@ Do not send or schedule without Theo's approval.
     .m-logo{{width:32px !important;}}
     .m-show{{display:block !important;width:32px !important;height:32px !important;max-height:32px !important;}}
     .ll-d{{display:none !important;max-height:0 !important;overflow:hidden !important;}}
-    .ll-m{{display:block !important;max-height:none !important;overflow:visible !important;padding-top:8px !important;}}
+    .ll-m{{display:block !important;max-height:none !important;overflow:visible !important;}}
+    .m-sp{{height:40px !important;}}
+    .m-insp{{font-size:28px !important;line-height:34px !important;}}
     .m-btn{{width:100% !important;}}
     .m-btna{{display:block !important;padding:16px 12px !important;text-align:center !important;}}
   }}
@@ -271,7 +270,7 @@ TAIL = '''
 </html>
 '''
 
-html = HEAD + HERO + INTRO + AWARD + POOL + LLB + CLOSE + AGENTS + FOOTER + TAIL
+html = HEAD + HERO + INTRO + AWARD + LIVING + POOL + LLB + CLOSE + AGENTS + FOOTER + TAIL
 html = xhtml_pass(html)
 for bad in ("%SENDER-INFO-SINGLELINE%", "Sent to: %EMAIL%", "%UNSUBSCRIBELINK%"):
     assert bad not in html, bad
@@ -281,7 +280,7 @@ print("wrote", out, f"{len(html.encode()) / 1024:.1f} KB", "| LL banner:", "SET"
 
 # SEND file: what goes into the ActiveCampaign code editor. The dashed review placeholder
 # must never be sent, so without a supplied banner the Life & Local slot is left out entirely.
-send = html if LL_BANNER else xhtml_pass(HEAD + HERO + INTRO + AWARD + POOL + CLOSE + AGENTS + FOOTER + TAIL)
+send = html if LL_BANNER else xhtml_pass(HEAD + HERO + INTRO + AWARD + LIVING + POOL + CLOSE + AGENTS + FOOTER + TAIL)
 assert "Placeholder" not in send and "dashed" not in send
 send_out = os.path.join(HERE, "3-methuen-avenue-awards-edition-SEND.html")
 open(send_out, "w").write(send)
