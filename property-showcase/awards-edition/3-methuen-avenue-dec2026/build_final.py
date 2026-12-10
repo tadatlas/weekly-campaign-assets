@@ -53,7 +53,7 @@ LL_BANNER = {
 # ---------------------------------------------------------------- hosting
 # Image host for the four campaign images in final/img. LOCAL for proofing; set to the hosted folder
 # (ActiveCampaign / Stripo library or the approved Netlify asset deploy) before export.
-IMG_HOST = os.environ.get("IMG_HOST", "https://cdn.jsdelivr.net/gh/tadatlas/weekly-campaign-assets@398b85a808ce5fe3763df261e4f5155c6ee6c35f/property-showcase/awards-edition/3-methuen-avenue-dec2026/img")
+IMG_HOST = os.environ.get("IMG_HOST", "https://cdn.jsdelivr.net/gh/tadatlas/weekly-campaign-assets@79dc4201681b55c438577fa02cffc99d12e325ba/property-showcase/awards-edition/3-methuen-avenue-dec2026/img")
 FDE = "https://6b11ded3bbecb124cceaa0d4--peaceful-beijinho-9de58a.netlify.app/assets/fde-dec26"
 FONT_RD = "https://cdn.jsdelivr.net/gh/tadatlas/atlas-app-fonts@c85c84ca0c57cd41552bb8aab06f961503b0d687/rhymes%20woff"
 FONT_IQ = "https://atlas-iq-webfonts.netlify.app/fonts"
@@ -153,9 +153,9 @@ AWARD = f'''<tr><td bgcolor="#1E1E1E" style="background-color:#1E1E1E;padding:0;
 '''
 SPACE = '<tr><td class="m-sp" height="64" style="height:64px;font-size:0;line-height:0;">&#160;</td></tr>'
 LIVING = SPACE + f'''<tr><td class="m-gut" style="padding:0 40px;font-size:0;line-height:0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr>
-<td width="232" valign="top" style="width:38.667%;padding:0;font-size:0;line-height:0;"><a href="{L("facade")}" target="_blank" style="display:block;"><img src="{IMG_HOST}/facade-portrait.jpg" width="232" height="348" alt="The street facade: a curved white roof over sandstone walls and the entry path to number 3" style="display:block;width:100%;max-width:232px;height:auto;border:0;" /></a></td>
-<td width="16" style="width:2.667%;font-size:0;line-height:0;">&#160;</td>
-<td width="352" valign="top" style="width:58.667%;padding:0;font-size:0;line-height:0;"><a href="{L("living")}" target="_blank" style="display:block;"><img src="{IMG_HOST}/living-crop.jpg" width="352" height="348" alt="The living room: a four-metre ceiling, high windows to the garden and a fireplace set in marble" style="display:block;width:100%;max-width:352px;height:auto;border:0;" /></a></td>
+<td width="260" valign="top" style="width:43.333%;padding:0;font-size:0;line-height:0;"><a href="{L("facade")}" target="_blank" style="display:block;"><img src="{IMG_HOST}/facade-portrait.jpg" width="260" height="390" alt="The street facade: a curved white roof over sandstone walls and the entry path to number 3" style="display:block;width:100%;max-width:260px;height:auto;border:0;" /></a></td>
+<td width="40" style="width:6.667%;font-size:0;line-height:0;">&#160;</td>
+<td width="300" valign="top" style="width:50%;padding:0;font-size:0;line-height:0;"><a href="{L("living")}" target="_blank" style="display:block;"><img src="{IMG_HOST}/living-crop.jpg" width="300" height="390" alt="The living room: a four-metre ceiling, high windows to the garden and a fireplace set in marble" style="display:block;width:100%;max-width:300px;height:auto;border:0;" /></a></td>
 </tr></table></td></tr>''' + SPACE
 
 if LL_BANNER:
