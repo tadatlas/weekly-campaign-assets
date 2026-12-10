@@ -14,5 +14,5 @@ Bespoke property marketing EDM for 3 Methuen Avenue, Mosman: 2026 HIA NSW Home o
 | `proof/` | Desktop and mobile proofs |
 
 Open before send:
-- The Life & Local banner slot is a placeholder until the dedicated banner is supplied. Set `LL_BANNER` in `build_final.py`.
+- Life & Local Editorial Promotion Banner v0.2 (Direction A) is included, hosted at `life-local/editorial-promotion-banner/01-3-methuen/v0.2/`.
 - Reconfirm the inspection against the live listing during pre-send QA.

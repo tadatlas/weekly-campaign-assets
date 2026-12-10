@@ -42,7 +42,13 @@ INTRO_LEAD = "Sculptural curves. Light that moves through every room. Views towa
 INTRO_BODY = "A home best understood in person. Join Priscilla and Michael this Saturday."
 # 2. Life & Local dedicated campaign banner, developed separately: drop in its hosted image URL,
 #    pixel size and alt text. Until then the slot renders a marked placeholder.
-LL_BANNER = None   # e.g. {"src": "https://.../ll-banner.jpg", "w": 1360, "h": 900, "alt": "..."}
+# Life & Local Editorial Promotion Banner, Direction A, v0.2 (edition 01 · 3 Methuen). Reusable brand asset from
+# life-local-banner/. Hosted on jsDelivr at a pinned commit (the Netlify host requires sign-in).
+LL_BANNER = {
+    "src": "https://cdn.jsdelivr.net/gh/tadatlas/weekly-campaign-assets@ee02fd948fb0d1f924c3af0c2d04c515f3730a61/life-local/editorial-promotion-banner/01-3-methuen/v0.2/01-3-methuen-a-desktop.png", "w": 1200, "h": 720,
+    "src_m": "https://cdn.jsdelivr.net/gh/tadatlas/weekly-campaign-assets@ee02fd948fb0d1f924c3af0c2d04c515f3730a61/life-local/editorial-promotion-banner/01-3-methuen/v0.2/01-3-methuen-a-mobile.png", "w_m": 1080, "h_m": 1350,
+    "alt": "Life &amp; Local, Lower North Shore. Beyond the architecture. Bold by Design. Made for Mosman Living. Read the feature.",
+}
 
 # ---------------------------------------------------------------- hosting
 # Image host for the four campaign images in final/img. LOCAL for proofing; set to the hosted folder
@@ -155,7 +161,9 @@ pool_inner = f'''<div style="{K}color:#FFFFFF;padding:0 0 12px 0;">Made for Mosm
 POOL = '<tr><td height="8" style="height:8px;font-size:0;line-height:0;">&#160;</td></tr>' + bg_block(f"{IMG_HOST}/pool.jpg", 680, 450, L("pool"), pool_inner, "m-pool")
 
 if LL_BANNER:
-    LLB = f'''<tr><td style="padding:8px 0 0 0;font-size:0;line-height:0;"><a href="{LL_URL}" target="_blank" style="display:block;"><img class="m-img" src="{LL_BANNER["src"]}" width="680" height="{round(680 * LL_BANNER["h"] / LL_BANNER["w"])}" alt="{LL_BANNER["alt"]}" style="display:block;width:680px;max-width:100%;height:auto;border:0;" /></a></td></tr>'''
+    LLB = (f'''<tr><td class="ll-d" style="padding:8px 0 0 0;font-size:0;line-height:0;"><a href="{LL_URL}" target="_blank" style="display:block;text-decoration:none;"><img src="{LL_BANNER["src"]}" width="680" height="{round(680 * LL_BANNER["h"] / LL_BANNER["w"])}" alt="{LL_BANNER["alt"]}" style="display:block;width:680px;max-width:100%;height:auto;border:0;" /></a></td></tr>'''
+           f'''<!--[if !mso]><!--><tr><td class="ll-m" style="display:none;max-height:0;overflow:hidden;mso-hide:all;padding:0;font-size:0;line-height:0;"><a href="{LL_URL}" target="_blank" style="display:block;text-decoration:none;"><img src="{LL_BANNER["src_m"]}" width="680" height="{round(680 * LL_BANNER["h_m"] / LL_BANNER["w_m"])}" alt="{LL_BANNER["alt"]}" style="display:block;width:100%;height:auto;border:0;" /></a></td></tr><!--<![endif]-->'''
+           '<tr><td height="8" style="height:8px;font-size:0;line-height:0;">&#160;</td></tr>')
 else:
     LLB = f'''<tr><td style="padding:8px 0 0 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%"><tr><td align="left" bgcolor="#DDD6D0" height="300" style="background-color:#DDD6D0;height:300px;padding:0 40px;border:2px dashed #9A9895;">
 <div style="{K}color:#1E1E1E;padding:0 0 8px 0;">Placeholder &#183; Life &amp; Local campaign banner</div>
@@ -239,6 +247,8 @@ Do not send or schedule without Theo's approval.
     .m-hide{{display:none !important;}}
     .m-logo{{width:32px !important;}}
     .m-show{{display:block !important;width:32px !important;height:32px !important;max-height:32px !important;}}
+    .ll-d{{display:none !important;max-height:0 !important;overflow:hidden !important;}}
+    .ll-m{{display:block !important;max-height:none !important;overflow:visible !important;padding-top:8px !important;}}
     .m-btn{{width:100% !important;}}
     .m-btna{{display:block !important;padding:16px 12px !important;text-align:center !important;}}
   }}
