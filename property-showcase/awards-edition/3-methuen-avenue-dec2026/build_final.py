@@ -248,8 +248,7 @@ Do not send or schedule without Theo's approval.
     .m-sp{{height:40px !important;}}
     .m-awd{{padding-top:40px !important;padding-bottom:48px !important;box-sizing:border-box !important;}}
     .m-insp{{font-size:28px !important;line-height:34px !important;}}
-    .m-btn{{width:100% !important;}}
-    .m-btna{{display:block !important;padding:16px 12px !important;text-align:center !important;}}
+    /* EML-BTN-01 v1.0: buttons size to content on mobile too (never full width). */
   }}
 </style>
 </head>
