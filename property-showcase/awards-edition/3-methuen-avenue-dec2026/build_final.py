@@ -131,7 +131,7 @@ INTRO = f'''<tr><td class="m-gut m-y" align="left" style="padding:64px 40px 72px
 <tr><td class="m-insp" align="left" style="font-family:{DISP};font-weight:400;font-size:32px;line-height:38px;letter-spacing:-0.5px;color:#1E1E1E;padding:0;">{nl(f"{SAT} 12 {DEC}", "#1E1E1E")}</td></tr>
 <tr><td class="m-insp" align="left" style="font-family:{DISP};font-weight:400;font-size:32px;line-height:38px;letter-spacing:-0.5px;color:#1E1E1E;padding:0 0 18px 0;">{nl(TIME, "#1E1E1E")}</td></tr>
 <tr><td class="m-lead" align="left" style="font-family:{TEXT};font-size:19px;line-height:27px;letter-spacing:-0.2px;color:#1E1E1E;padding:0 0 4px 0;">{nl(ADDR, "#1E1E1E")}</td></tr>
-<tr><td class="m-body" align="left" style="font-family:{SANS};font-size:15px;line-height:24px;letter-spacing:0.1px;color:#1E1E1E;padding:0;">5 Bed &#183; 4 Bath &#183; 4 Car</td></tr>
+<tr><td align="left" style="padding:4px 0 0 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td align="left" style="{K}font-size:12px;line-height:20px;color:#1E1E1E;padding:0 24px 0 0;white-space:nowrap;">5 Beds</td><td align="left" style="{K}font-size:12px;line-height:20px;color:#1E1E1E;padding:0 24px 0 0;white-space:nowrap;">4 Baths</td><td align="left" style="{K}font-size:12px;line-height:20px;color:#1E1E1E;padding:0 0px 0 0;white-space:nowrap;">4 Cars</td></tr></table></td></tr>
 <tr><td style="padding:32px 0 0 0;"><table role="presentation" class="m-full" cellpadding="0" cellspacing="0" border="0"><tr>
 <td class="m-stack" valign="middle">{button("Book inspection", L("book_inspection_intro"))}</td>
 <td class="m-gap" width="28" style="width:28px;font-size:0;line-height:0;">&#160;</td>
