@@ -159,7 +159,8 @@ def fill(tpl, p, region):
                # the street links to the listing: Gmail never auto-links text already inside a link, so it can't
                # fold the street + suburb + specs into one "address" link (which hid the copy on Gmail mobile)
                .replace("{STREET}", f'<a href="{href}" target="_blank" class="ofi-street" style="color: #1e1e1e; text-decoration: none">{street}</a>')
-               .replace("{SUBURB}", suburb)
+               # suburb linked too (Stone, no underline) so Gmail can't auto-link it in blue
+               .replace("{SUBURB}", f'<a href="{href}" target="_blank" style="color: #1e1e1e; text-decoration: none">{suburb}</a>')
                .replace("{SPEC}", p["spec"])
                .replace("{TIME}", f'<span class="dtl">{time}</span>'))
 
@@ -479,7 +480,7 @@ new_body, n = re.subn(r'(<p class="[^"]*)es-text-mobile-size-10([^"]*" style="[^
                       r"\1es-text-mobile-size-11\2", new_body)
 new_body, n2 = re.subn(r'(<p class="[^"]*)es-text-mobile-size-10([^"]*" style="[^"]*font-size: 11px[^"]*letter-spacing: 2px)',
                        r"\1es-text-mobile-size-11\2", new_body)
-assert n + n2 >= 38, ("caps labels not re-sized on mobile", n, n2)
+assert n + n2 >= sum(len(data[k]) for k in ("LNS","STH","BYB")), ("caps labels not re-sized on mobile", n, n2)
 m = re.search(r'<a [^>]*class="es-button es-button-7720"[^>]*>', new_body)
 assert m, "off-market button not found"
 reg = m.group(0).replace("letter-spacing: 1.5px", "letter-spacing: 2px")
@@ -657,7 +658,7 @@ assert "OPEN TODAY" not in doc
 open(OUT, "w", encoding="utf-8").write(doc)
 print("written", OUT, len(doc), "bytes")
 if TOO_LONG:
-    print("\nWARNING: these card lines are too long for one line on a 360px phone. They will be cut with an ellipsis on")
+    print("\nNOTE: these card lines are too long for one line on a 360px phone. They will wrap to two lines on")
     print("mobile. Add a shorter \"street_short\" to the dataset (e.g. drop \"Villa\" or the unit prefix):")
     for t in TOO_LONG:
         print("  -", t)
@@ -665,6 +666,20 @@ if TOO_LONG:
 print("tables balanced:", doc.count("<table") == doc.count("</table>"), doc.count("<table"))
 print("divs:", doc.count("<div"), doc.count("</div>"))
 
-# ---------- 9. XHTML pass (Stripo importer needs strict XML) — always the last step ----------
+# ---------- 9. Gmail-safe card structure (mandatory, see README "Gmail") ----------
+# The ofi-pair rows above (two cards interleaved row by row, nowrap + ellipsis on mobile) break in
+# the Gmail apps: sent 21 Nov 2026 and again 12 Dec 2026 (LNS and Byron Bay columns collapsed).
+# These passes rebuild every pair as Stripo es-left / es-right column blocks, the structure proven
+# in Gmail (AC 612, 4 Sep; AC 763, 19 Nov), then fit no-CSS clients and prune CSS under 16 KB.
 import subprocess
+for step in ("stripo_cards.py", "minimal_fluid.py"):
+    subprocess.run([sys.executable, os.path.join(HERE, "gmail", step), OUT, OUT], check=True)
+# REGISTER to the 10 Dec 2026 CTA standard: content-sized, 16px 32px, Fakt 11px/500/1.68px, never full width
+subprocess.run([sys.executable, os.path.join(HERE, "gmail", "cta_standard.py"), OUT], check=True)
+subprocess.run([sys.executable, os.path.join(HERE, "gmail", "css_prune.py"), OUT, OUT], check=True)
+
+# ---------- 10. XHTML pass (Stripo importer needs strict XML) — always the last step ----------
 subprocess.run([sys.executable, os.path.join(HERE, "qa", "xhtml_pass.py"), OUT], check=True)
+
+# ---------- 11. Gmail gate: structural checks; the manual ESP render check is still required ----------
+subprocess.run([sys.executable, os.path.join(HERE, "qa", "gmail_gate.py"), OUT], check=True)

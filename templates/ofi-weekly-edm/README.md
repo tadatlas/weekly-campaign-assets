@@ -12,7 +12,8 @@ The Saturday open-homes email for Lower North Shore, Southern Highlands and Byro
    ```
    This writes `OFI_NSW_14Nov2026.html`. It sets the title tag, the header date ("SATURDAY 14 NOVEMBER"), the UTM campaign dates and the thumbnail links from `--date`. The XHTML pass runs as the last step.
 4. **QA:** run `python3 qa/verify_email.py <file>`, then the Playwright checks in `qa/` (`shot.js` takes desktop and mobile screenshots, `final_audit.js` and `btncheck.js` check computed styles). Check colours by sampling pixels, not by looking at screenshots.
-5. **Send.** Import into Stripo, then ActiveCampaign. ActiveCampaign adds its own compliance footer, so the template doesn't include one.
+5. **Gmail gate (mandatory).** The build runs `qa/gmail_gate.py` last; it fails on any structure known to break in Gmail. Then send an ActiveCampaign test and check it in the **Gmail iOS app, Gmail Android app, Gmail web, Outlook iOS and Apple Mail iOS**, every region, especially regions with 1 or 3 cards. Browser screenshots do not count as a Gmail check. Don't schedule until this is done and recorded.
+6. **Send.** Import into Stripo, then ActiveCampaign. ActiveCampaign adds its own compliance footer, so the template doesn't include one.
 
 ## Locked design
 
@@ -26,13 +27,13 @@ The Saturday open-homes email for Lower North Shore, Southern Highlands and Byro
   - Rhymes Light, weight 400: headline 36px (mobile 32px); off-market title 28px (mobile 26px); region names 22px (mobile 18px), the same in the top list and the section headers; street names 18px (mobile 16px).
   - Fakt Normal, weight 400: caps labels and links are 11px with 2px tracking at every width. That covers the eyebrows, VIEW REGION, OPEN HOMES, BY APPOINTMENT, ALL, REGISTER, suburbs, specs, OPEN INSPECTION and the header. Times are 12px.
   - All text in the content sections is #1e1e1e. The footer keeps its own smaller sizes.
-- **Property cards:** each pair of cards is one table with a row per element (image, street, suburb, specs, OPEN INSPECTION, time). A street name that wraps makes the whole row taller, so both cards in the pair always line up. On mobile the two columns share the width equally, with a 12px gap made from padding on each card. A separate gap cell would be squeezed to nothing between two 50% columns.
+- **Property cards (Gmail-safe, since 11 Dec 2026):** the build first lays cards out as `ofi-pair` tables, then `gmail/stripo_cards.py` rebuilds every pair as two Stripo `es-left` / `es-right` blocks inside `esdev-mso-td es-m-w50` cells, the structure proven in Gmail (AC 612, 4 Sep; AC 763, 19 Nov). Never ship `ofi-pair` rows: they broke in the Gmail apps on 21 Nov and again on 12 Dec (Lower North Shore and Byron Bay collapsed into narrow truncated columns). Original pair layout, for reference: each pair of cards is one table with a row per element (image, street, suburb, specs, OPEN INSPECTION, time). A street name that wraps makes the whole row taller, so both cards in the pair always line up. On mobile the two columns share the width equally, with a 12px gap made from padding on each card. A separate gap cell would be squeezed to nothing between two 50% columns.
 - **One line per copy line:** no card line may wrap, at any width down to a 360px phone (where each card column is 149px). The build shortens the copy to fit:
   - Times use "Sat" ("Sat 11:00am – 11:30am").
   - Street types are abbreviated (Street → St, Road → Rd, Crescent → Cres and so on).
   - Suburbs drop " NSW".
   - If a street name is still too long, the build prints a warning. Add `"street_short"` to that property in the dataset (e.g. "71/2-18 Centennial Rd" for "Villa 71/2-18 Centennial Road").
-  - As a safety net, mobile cuts any line that still overflows with "…" rather than wrapping it.
+  - Lines that still don't fit wrap. Never truncate with nowrap + ellipsis: that rule is what Gmail mangled.
 - **Section colours:** after the top section, the sections alternate, starting with white: Lower North Shore is white, Southern Highlands is light sand #EFE9E5, and Byron Bay is white. Off-market keeps its dark panel. Use one sand only (#EFE9E5). Never use hairline separators.
 - **Section titles:** a Fakt caps label with a Rhymes title only, e.g. "OPEN INSPECTIONS BY REGION" over "Plan your Saturday". Never stack three lines, and never add the globe.
 - **Off-market** comes after the regions. REGISTER goes to hq.atlas.com.au/offmarket.
@@ -46,6 +47,8 @@ The Saturday open-homes email for Lower North Shore, Southern Highlands and Byro
 - Use region names (Lower North Shore, Southern Highlands, Byron Bay), never "Sydney" or "NSW".
 
 ## Known traps (each one has caused a real defect)
+
+- **Gmail apps and interleaved card rows:** see Property cards above and `qa/gmail_gate.py`. Fixed on a branch for 21 Nov but never merged here, so 12 Dec shipped broken. Fixes to a sent email must land in this master the same day.
 
 - **Inline backgrounds:** an inline `background-color:#FFFFFF` overrides the `bgcolor` attribute in Outlook. `paint()` sets both and fails if a stray colour is left.
 - **Blue dates and times:** Outlook and Apple turn dates and times into blue links. The `.dtl` spans and their CSS stop this.
